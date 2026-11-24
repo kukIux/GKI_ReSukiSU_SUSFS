@@ -40,12 +40,12 @@ on:
         description: "Kernel sublevel (e.g., 66, 198, X)"
         required: true
         type: string
-        default: "194"
+        default: "223"
       os_patch_level:
         description: "OS patch level (e.g., 2022-01, lts)"
         required: true
         type: string
-        default: "2025-12"
+        default: "lts"
       revision:
         description: "Revision (e.g., r11; required only for 5.10)"
         required: false
