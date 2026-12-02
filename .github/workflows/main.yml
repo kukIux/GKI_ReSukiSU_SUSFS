@@ -154,7 +154,7 @@ on:
         required: false
       kernel_android_version:
         description: "KMI for 5.10/5.15; auto picks the KMI that contains the requested version (6.1+ maps automatically)"
-        type: 5.15
+        type: choice
         options:
           - auto
           - android12
