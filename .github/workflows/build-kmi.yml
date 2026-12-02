@@ -41,7 +41,7 @@ on:
       build_time:
         required: false
         type: string
-        default: "Sun Dec 01 08:10:00 UTC 2024"
+        default: "Sun Jul 05 05:17:36 UTC 2026"
 
       # ==================== Feature switches ====================
       use_zram:
