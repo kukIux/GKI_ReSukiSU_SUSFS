@@ -52,7 +52,7 @@ on:
       build_time:
         description: "Custom build time (optional; enter N or leave blank to use the current UTC time)"
         type: string
-        default: "Sun Dec 01 08:10:00 UTC 2024"
+        default: "Sun Jul 05 05:17:36 UTC 2026"
         required: false
       droidspaces:
         description: "Droidspaces container support (5.10-6.6: slot patch options; 6.12+: on/off)"
@@ -142,7 +142,7 @@ on:
           - android15-6.6
           - android16-6.12
           - android17-6.18
-        default: all
+        default: android13-5.15
       build_kernel_version:
         description: "Build using the kernel version and selected KMI (takes precedence over the version selection above)"
         type: boolean
@@ -150,17 +150,17 @@ on:
       kernel_version_filter:
         description: "Kernel version, e.g., 6.6.66 or 6.6.X (X is case-insensitive; a trailing X builds all subversions in that kernel series)"
         type: string
-        default: ""
+        default: "5.15.227"
         required: false
       kernel_android_version:
         description: "KMI for 5.10/5.15; auto picks the KMI that contains the requested version (6.1+ maps automatically)"
-        type: choice
+        type: 5.15
         options:
           - auto
           - android12
           - android13
           - android14
-        default: auto
+        default: android13
 
       # ==================== Bot-Push 选项 ====================
       change_log:
