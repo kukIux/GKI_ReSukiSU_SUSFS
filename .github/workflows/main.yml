@@ -146,7 +146,7 @@ on:
       build_kernel_version:
         description: "Build using the kernel version and selected KMI (takes precedence over the version selection above)"
         type: boolean
-        default: false
+        default: true
       kernel_version_filter:
         description: "Kernel version, e.g., 6.6.66 or 6.6.X (X is case-insensitive; a trailing X builds all subversions in that kernel series)"
         type: string
