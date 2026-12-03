@@ -921,7 +921,17 @@ jobs:
               fi
             fi
           fi
-
+      - name: Fix stat.c after SUSFS patch
+        if: ${{ inputs.clean_build != true && inputs.disable_bakasu != true && inputs.enable_susfs && inputs.android_version == 'android13' && inputs.kernel_version == '5.15' }}
+        working-directory: ${{ env.KERNEL_ROOT }}
+        run: |
+          if [ -f common/fs/stat.c.rej ] && [ "$ACTUAL_SUBLEVEL" = "227" ]; then
+            cp "$GITHUB_WORKSPACE/.github/patches/stat.c" common/fs/stat.c
+            rm -f common/fs/stat.c.rej common/fs/stat.c.orig
+            echo "stat.c replaced with fixed version"
+          else
+            echo "stat.c fix not needed, skipping"
+          fi
       - name: 克隆 Droidspaces 补丁仓库
         if: inputs.clean_build != true && inputs.droidspaces != 'off'
         run: |
